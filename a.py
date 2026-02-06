@@ -1,14 +1,19 @@
 import requests
 
 # Technology category fact endpoint
-url = "https://uselessfacts.jsph.pl/category/Technology.json?language=en"
+url = "https://uselessfacts.jsph.pl/random.json?language=en"
+#https://uselessfacts.jsph.pl/today.json?language=en (today's facts)
+
 
 # Function to fetch and display a random technology-related fact
 def get_random_technology_fact():
     response = requests.get(url)
     if response.status_code == 200:
         fact_data = response.json()
-        print(f"Did you know? {fact_data['text']}")
+        print("*_*_*_*_*_*_*_*_*_*")
+        print(f"\nDid you know? {fact_data['text']}\n")
+        print("*_*_*_*_*_*_*_*_*_*\n")
+
     else:
         print("Failed to fetch fact")
 
